@@ -1,0 +1,9 @@
+# Runtime binaries, large model weights, and scratch artifacts
+bin/
+models/
+tmp/
+include/
+results/*.gguf
+__pycache__/
+*.pyc
+.venv*/

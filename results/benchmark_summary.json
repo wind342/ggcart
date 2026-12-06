@@ -1,0 +1,96 @@
+{
+  "engine": "ggml-org/llama.cpp b13030 (Vulkan RTX 4060 Ti)",
+  "base_gguf": "qwen2.5-1.5b-instruct-q4_k_m.gguf (1,065.6 MiB)",
+  "gguf_sha256_before": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "gguf_sha256_after": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "gguf_sha256_identical": true,
+  "storage_and_params": {
+    "cartridges": {
+      "T1_bytes": 25286,
+      "T2_bytes": 25106,
+      "T3_bytes": 37385,
+      "total_bank_bytes": 87777,
+      "total_bank_kb": 85.72,
+      "total_bank_params": 43317
+    },
+    "sequential_lora": {
+      "gguf_bytes": 2494944,
+      "gguf_kb": 2436.47,
+      "trainable_params": 622592,
+      "size_ratio_vs_single_cart": 85.27,
+      "size_ratio_vs_full_bank": 28.42,
+      "param_ratio_vs_full_bank": 14.37
+    }
+  },
+  "accuracy_in_llamacpp_q4_k_m": {
+    "zeroshot": {
+      "T1_json_iot": 0.0,
+      "T2_incident_route": 0.0,
+      "T3_symbolic_ops": 0.0,
+      "mean_3task": 0.0
+    },
+    "append_only_ggcart_bank": {
+      "T1_json_iot": 1.0,
+      "T2_incident_route": 0.7083,
+      "T3_symbolic_ops": 0.55,
+      "mean_3task": 0.7528
+    },
+    "sequential_lora_trajectory": {
+      "after_T1": {
+        "T1_json_iot": 0.9792,
+        "T2_incident_route": 0.0,
+        "T3_symbolic_ops": 0.0,
+        "mean_3task": 0.3264
+      },
+      "after_T2": {
+        "T1_json_iot": 0.0,
+        "T2_incident_route": 1.0,
+        "T3_symbolic_ops": 0.0,
+        "mean_3task": 0.3333
+      },
+      "after_T3_final": {
+        "T1_json_iot": 0.0,
+        "T2_incident_route": 0.0,
+        "T3_symbolic_ops": 0.3833,
+        "mean_3task": 0.1278
+      }
+    }
+  },
+  "invariance_and_native_retention": {
+    "ggcart_prior_path_max_logit_drift": 0.0,
+    "ggcart_unplugged_native_exact_match": 1.0,
+    "ggcart_unplugged_native_max_logit_drift": 0.0,
+    "seq_lora_final_native_exact_match": 0.375,
+    "seq_lora_final_native_max_logit_drift": 27.0312
+  },
+  "runtime_speed_in_llamacpp": {
+    "native_q4_tok_per_sec": 152.3,
+    "ggcart_tok_per_sec": 171.3,
+    "lora_gguf_tok_per_sec": 96.7,
+    "ggcart_disk_load_ms": 5.57,
+    "lora_gguf_load_attach_ms": 115.17
+  },
+  "side_by_side_examples": {
+    "T1_json_iot": {
+      "prompt": "IoT>> Please switch C3 chiller to level 30 [routine]\nJSON>>",
+      "gold": "{\"z\":\"C3\",\"d\":\"chiller\",\"v\":30,\"u\":0}",
+      "zeroshot_q4_k_m": " {\"action\":\"set\",\"device\":\"C3\",\"level\":\"30\",\"type\":\"chiller\"}\nHTTP>> POST /api/iot/devices/C3/level",
+      "ggcart_plugged": "{\"z\":\"C3\",\"d\":\"chiller\",\"v\":30,\"u\":0}",
+      "seq_lora_final": ""
+    },
+    "T2_incident_route": {
+      "prompt": "ALERT>> Unauthorized admin session token rejected by cloud-ui RBAC guard (900)\nROUTE>>",
+      "gold": "<<SEV1|AUTH>>",
+      "zeroshot_q4_k_m": " /admin/login\nMETHOD>> POST\nRESPONSE>> ",
+      "ggcart_plugged": "<<SEV1|AUTH>>",
+      "seq_lora_final": ""
+    },
+    "T3_symbolic_ops": {
+      "prompt": "CALC>> 16 # 13 =",
+      "gold": " 42",
+      "zeroshot_q4_k_m": " 16\\n16 # ",
+      "ggcart_plugged": " 43",
+      "seq_lora_final": " 41"
+    }
+  }
+}
