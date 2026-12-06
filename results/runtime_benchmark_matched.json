@@ -1,0 +1,96 @@
+{
+  "protocol": "matched prompt and fixed decode-token stream; median over repeated runs",
+  "llama_cpp_build": "b13030",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.2.6",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "prompt": "<|im_start|>user\nWrite a Python one-liner to reverse a list `xs`.<|im_end|>\n<|im_start|>assistant\n",
+  "prompt_tokens": 21,
+  "decode_tokens_per_run": 64,
+  "warmup_runs": 2,
+  "measured_runs": 9,
+  "native_q4_k_m": {
+    "decode_tok_per_sec_median": 217.945,
+    "decode_tok_per_sec_min": 217.179,
+    "decode_tok_per_sec_max": 219.924,
+    "prefill_ms_median": 10.713,
+    "decode_tok_per_sec_runs": [
+      217.985,
+      217.179,
+      219.924,
+      217.232,
+      217.23,
+      218.393,
+      218.314,
+      217.874,
+      217.945
+    ],
+    "prefill_ms_runs": [
+      10.806,
+      10.783,
+      10.89,
+      10.511,
+      10.53,
+      10.655,
+      10.503,
+      10.713,
+      11.046
+    ]
+  },
+  "ggcart_t1": {
+    "decode_tok_per_sec_median": 214.701,
+    "decode_tok_per_sec_min": 213.194,
+    "decode_tok_per_sec_max": 215.108,
+    "prefill_ms_median": 11.456,
+    "decode_tok_per_sec_runs": [
+      214.059,
+      215.108,
+      213.194,
+      213.711,
+      214.975,
+      214.856,
+      214.706,
+      214.25,
+      214.701
+    ],
+    "prefill_ms_runs": [
+      12.716,
+      11.067,
+      11.456,
+      11.74,
+      11.712,
+      11.419,
+      11.35,
+      11.289,
+      11.689
+    ]
+  },
+  "sequential_lora_final": {
+    "decode_tok_per_sec_median": 212.193,
+    "decode_tok_per_sec_min": 211.09,
+    "decode_tok_per_sec_max": 213.368,
+    "prefill_ms_median": 11.796,
+    "decode_tok_per_sec_runs": [
+      212.112,
+      212.193,
+      212.786,
+      213.113,
+      213.368,
+      211.646,
+      212.104,
+      211.09,
+      212.794
+    ],
+    "prefill_ms_runs": [
+      11.508,
+      12.133,
+      12.526,
+      11.958,
+      11.674,
+      11.723,
+      11.538,
+      11.914,
+      11.796
+    ]
+  }
+}

@@ -6,19 +6,19 @@
   "gguf_sha256_identical": true,
   "storage_and_params": {
     "cartridges": {
-      "T1_bytes": 25286,
-      "T2_bytes": 25106,
-      "T3_bytes": 37385,
-      "total_bank_bytes": 87777,
-      "total_bank_kb": 85.72,
+      "T1_bytes": 25516,
+      "T2_bytes": 25336,
+      "T3_bytes": 37615,
+      "total_bank_bytes": 88467,
+      "total_bank_kb": 86.39,
       "total_bank_params": 43317
     },
     "sequential_lora": {
       "gguf_bytes": 2494944,
       "gguf_kb": 2436.47,
       "trainable_params": 622592,
-      "size_ratio_vs_single_cart": 85.27,
-      "size_ratio_vs_full_bank": 28.42,
+      "size_ratio_vs_single_cart": 84.61,
+      "size_ratio_vs_full_bank": 28.2,
       "param_ratio_vs_full_bank": 14.37
     }
   },
@@ -63,13 +63,6 @@
     "seq_lora_final_native_exact_match": 0.375,
     "seq_lora_final_native_max_logit_drift": 27.0312
   },
-  "runtime_speed_in_llamacpp": {
-    "native_q4_tok_per_sec": 152.3,
-    "ggcart_tok_per_sec": 171.3,
-    "lora_gguf_tok_per_sec": 96.7,
-    "ggcart_disk_load_ms": 5.57,
-    "lora_gguf_load_attach_ms": 115.17
-  },
   "side_by_side_examples": {
     "T1_json_iot": {
       "prompt": "IoT>> Please switch C3 chiller to level 30 [routine]\nJSON>>",
@@ -91,6 +84,17 @@
       "zeroshot_q4_k_m": " 16\\n16 # ",
       "ggcart_plugged": " 43",
       "seq_lora_final": " 41"
+    }
+  },
+  "runtime_speed_in_llamacpp": {
+    "matched_benchmark_file": "runtime_benchmark_matched.json",
+    "legacy_single_run_measurement": {
+      "status": "superseded_by_matched_benchmark",
+      "native_q4_tok_per_sec": 153.5,
+      "ggcart_tok_per_sec": 175.9,
+      "lora_gguf_tok_per_sec": 106.9,
+      "ggcart_disk_load_ms": 5.277,
+      "lora_gguf_load_attach_ms": 120.72
     }
   }
 }

@@ -29,10 +29,14 @@ from tasks import (
     eval_task1_json_iot,
 )
 
-ROOT = Path(r"D:\codex\gguf_capability_cartridge_v1")
-HF_DIR = ROOT / "models" / "Qwen2.5-1.5B-Instruct"
-GGUF_PATH = ROOT / "models" / "qwen2.5-1.5b-instruct-q4_k_m.gguf"
-BIN_DIR = ROOT / "bin"
+ROOT = Path(os.environ.get("GGCART_ROOT", Path(__file__).resolve().parents[1])).resolve()
+HF_DIR = Path(os.environ.get("GGCART_HF_DIR", ROOT / "models" / "Qwen2.5-1.5B-Instruct")).resolve()
+HF_MODEL_ID = os.environ.get("GGCART_HF_MODEL", "Qwen/Qwen2.5-1.5B-Instruct")
+HF_SOURCE = str(HF_DIR) if HF_DIR.exists() else HF_MODEL_ID
+GGUF_PATH = Path(
+    os.environ.get("GGCART_GGUF", ROOT / "models" / "qwen2.5-1.5b-instruct-q4_k_m.gguf")
+).resolve()
+BIN_DIR = Path(os.environ.get("GGCART_LLAMA_BIN", ROOT / "bin")).resolve()
 CART_DIR = ROOT / "cartridges"
 OUT_DIR = ROOT / "results"
 
@@ -311,11 +315,15 @@ def main() -> None:
     t3_train, t3_test = build_task3_symbolic_ops(303)
     native_probes = build_native_probes()
 
-    tok = AutoTokenizer.from_pretrained(str(HF_DIR))
+    tok = AutoTokenizer.from_pretrained(HF_SOURCE)
     eos_id = 151645  # <|im_end|>
 
     print("\n=== Phase 1: Training 3 Independent Append-Only Cartridges on Frozen Qwen2.5-1.5B ===")
-    model = AutoModelForCausalLM.from_pretrained(str(HF_DIR), torch_dtype=torch.bfloat16, low_cpu_mem_usage=True).to("cuda").eval()
+    model = AutoModelForCausalLM.from_pretrained(
+        HF_SOURCE,
+        torch_dtype=torch.bfloat16,
+        low_cpu_mem_usage=True,
+    ).to("cuda").eval()
     for p in model.parameters():
         p.requires_grad_(False)
 
@@ -326,12 +334,30 @@ def main() -> None:
     cart3 = train_cartridge_for_task("T3_symbolic_ops", "Unseen @/#/$ symbolic operators on held-out pairs", model, tok, t3_train, eos_id, n_prefix=6, rank_h=6, epochs=10, batch_size=16, lr=1.2e-2, seed=303)
     torch.cuda.empty_cache()
 
+    for cart in (cart1, cart2, cart3):
+        cart.metadata = {
+            "base_gguf_sha256": gguf_sha_before,
+            "llama_cpp_build": "b13030",
+            "format_revision": "1-checksummed",
+        }
     c1_bytes = cart1.save(CART_DIR / "T1_json_iot.ggcart")
     c2_bytes = cart2.save(CART_DIR / "T2_incident_route.ggcart")
     c3_bytes = cart3.save(CART_DIR / "T3_symbolic_ops.ggcart")
     print(f"Saved .ggcart files: T1={c1_bytes:,} B ({c1_bytes/1024:.1f} KB), T2={c2_bytes:,} B ({c2_bytes/1024:.1f} KB), T3={c3_bytes:,} B ({c3_bytes/1024:.1f} KB)")
 
-    print("\n=== Phase 2: Training Sequential Shared Internal LoRA (rank-8 across layers 20..27) ===")
+    # The comparator is attached to a freshly loaded model instance. The frozen
+    # computation used to train the cartridges never contains LoRA modules.
+    del model
+    torch.cuda.empty_cache()
+    model = AutoModelForCausalLM.from_pretrained(
+        HF_SOURCE,
+        torch_dtype=torch.bfloat16,
+        low_cpu_mem_usage=True,
+    ).to("cuda").eval()
+    for p in model.parameters():
+        p.requires_grad_(False)
+
+    print("\n=== Phase 2: Training Isolated Sequential Shared Internal LoRA Comparator (rank-8 across layers 20..27) ===")
     lora_layers = list(range(20, 28))
     lora_alpha = 16.0
     lora_params = attach_internal_lora(model, lora_layers, rank=8, alpha=lora_alpha)
@@ -485,11 +511,15 @@ def main() -> None:
             "seq_lora_final_native_max_logit_drift": round(lora_native_max_drift, 4),
         },
         "runtime_speed_in_llamacpp": {
-            "native_q4_tok_per_sec": round(tps_native, 1),
-            "ggcart_tok_per_sec": round(tps_cart, 1),
-            "lora_gguf_tok_per_sec": round(tps_lora, 1),
-            "ggcart_disk_load_ms": round(disk_load_ms, 3),
-            "lora_gguf_load_attach_ms": round(lora_load_ms, 2),
+            "matched_benchmark_file": "runtime_benchmark_matched.json",
+            "legacy_single_run_measurement": {
+                "status": "superseded_by_matched_benchmark",
+                "native_q4_tok_per_sec": round(tps_native, 1),
+                "ggcart_tok_per_sec": round(tps_cart, 1),
+                "lora_gguf_tok_per_sec": round(tps_lora, 1),
+                "ggcart_disk_load_ms": round(disk_load_ms, 3),
+                "lora_gguf_load_attach_ms": round(lora_load_ms, 2),
+            },
         },
         "side_by_side_examples": examples,
     }
