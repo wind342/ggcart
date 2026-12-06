@@ -1,0 +1,5 @@
+# Release ledgers are byte-hashed artifacts; never rewrite their line endings.
+results/benchmark_summary.json -text
+results/runtime_benchmark_matched.json -text
+integrations/vllm/results/published_model_manifest.json -text
+integrations/vllm/results/vllm_benchmark.json -text
