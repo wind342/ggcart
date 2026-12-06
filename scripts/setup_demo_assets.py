@@ -8,6 +8,7 @@ Downloads:
 from __future__ import annotations
 
 from pathlib import Path
+import hashlib
 import platform
 import shutil
 import tarfile
@@ -20,6 +21,15 @@ MODELS_DIR = ROOT / "models"
 TAG = "b13030"
 
 GGUF_URL = "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+GGUF_SHA256 = "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _pick_llama_asset() -> str:
@@ -71,6 +81,13 @@ def main() -> None:
         print(f"Downloaded {gguf_dst.name} ({gguf_dst.stat().st_size / (1024*1024):.1f} MiB)")
     else:
         print(f"GGUF model already present: {gguf_dst}")
+
+    actual_sha256 = _sha256(gguf_dst)
+    if actual_sha256 != GGUF_SHA256:
+        raise RuntimeError(
+            f"GGUF SHA-256 mismatch: expected {GGUF_SHA256}, got {actual_sha256}"
+        )
+    print(f"Verified GGUF SHA-256: {actual_sha256}")
 
     print("\nReady! Run:\n  python ggcart_cli.py demo")
 

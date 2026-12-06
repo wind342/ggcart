@@ -1,0 +1,5 @@
+--extra-index-url https://download.pytorch.org/whl/cu132
+numpy==2.2.6
+torch==2.13.0+cu132
+transformers==4.48.3
+safetensors==0.5.2

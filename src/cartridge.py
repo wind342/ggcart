@@ -81,6 +81,20 @@ class CapabilityCartridge:
             z_out[self.active_token_ids] += delta
         return z_out
 
+    def validate_for_engine(self, engine) -> None:
+        """Reject cartridges that cannot be applied to the loaded model."""
+        if self.n_embd != int(engine.n_embd):
+            raise ValueError(f"Prefix width {self.n_embd} does not match model width {engine.n_embd}")
+        if self.n_embd_out != int(engine.n_embd_out):
+            raise ValueError(
+                f"Readout width {self.n_embd_out} does not match model output width {engine.n_embd_out}"
+            )
+        if self.active_token_ids.size and (
+            int(self.active_token_ids.min()) < 0
+            or int(self.active_token_ids.max()) >= int(engine.n_vocab)
+        ):
+            raise ValueError("Cartridge active-token IDs fall outside the loaded model vocabulary")
+
     def save(self, path: str | Path) -> int:
         out_path = Path(path)
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -91,6 +105,13 @@ class CapabilityCartridge:
         v_f16 = np.ascontiguousarray(self.head_V, dtype=np.float16)
         b_f16 = np.ascontiguousarray(self.head_b, dtype=np.float16)
 
+        payload = (
+            p_f16.tobytes()
+            + s_i32.tobytes()
+            + a_f16.tobytes()
+            + v_f16.tobytes()
+            + b_f16.tobytes()
+        )
         header = {
             "name": self.name,
             "description": self.description,
@@ -103,16 +124,9 @@ class CapabilityCartridge:
             "restrict_to_active": bool(self.restrict_to_active),
             "num_parameters": self.num_parameters,
             "metadata": self.metadata or {},
+            "payload_sha256": hashlib.sha256(payload).hexdigest(),
         }
         header_bytes = json.dumps(header, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-
-        payload = (
-            p_f16.tobytes()
-            + s_i32.tobytes()
-            + a_f16.tobytes()
-            + v_f16.tobytes()
-            + b_f16.tobytes()
-        )
         blob = MAGIC + struct.pack("<I", len(header_bytes)) + header_bytes + payload
         out_path.write_bytes(blob)
         return len(blob)
@@ -120,17 +134,38 @@ class CapabilityCartridge:
     @classmethod
     def load(cls, path: str | Path) -> "CapabilityCartridge":
         blob = Path(path).read_bytes()
+        if len(blob) < 12:
+            raise ValueError(f"Truncated .ggcart file: {path}")
         if blob[:8] != MAGIC:
             raise ValueError(f"Invalid .ggcart magic in {path}")
         (hlen,) = struct.unpack("<I", blob[8:12])
+        if hlen <= 0 or 12 + hlen > len(blob):
+            raise ValueError(f"Invalid .ggcart header length in {path}")
         header = json.loads(blob[12 : 12 + hlen].decode("utf-8"))
         offset = 12 + hlen
 
-        n_embd = header["n_embd"]
-        n_embd_out = header["n_embd_out"]
-        n_prefix = header["n_prefix"]
-        n_active = header["n_active"]
-        rank_h = header["rank_h"]
+        n_embd = int(header["n_embd"])
+        n_embd_out = int(header["n_embd_out"])
+        n_prefix = int(header["n_prefix"])
+        n_active = int(header["n_active"])
+        rank_h = int(header["rank_h"])
+        if min(n_embd, n_embd_out, n_prefix, n_active, rank_h) < 0 or n_embd == 0 or n_embd_out == 0:
+            raise ValueError(f"Invalid .ggcart tensor dimensions in {path}")
+        expected_payload = (
+            n_prefix * n_embd * 2
+            + n_active * 4
+            + n_embd_out * rank_h * 2
+            + n_active * rank_h * 2
+            + n_active * 2
+        )
+        payload = blob[offset:]
+        if len(payload) != expected_payload:
+            raise ValueError(
+                f"Invalid .ggcart payload length in {path}: expected {expected_payload}, got {len(payload)}"
+            )
+        expected_hash = header.get("payload_sha256")
+        if expected_hash and hashlib.sha256(payload).hexdigest() != expected_hash:
+            raise ValueError(f".ggcart payload checksum mismatch in {path}")
 
         def take(nbytes: int) -> bytes:
             nonlocal offset
@@ -171,6 +206,8 @@ def generate_with_cartridge(
     Returns (decoded_text, generated_token_ids, first_step_logits).
     """
     prompt_ids = engine.tokenize(prompt_text, add_special=False, parse_special=True)
+    if cartridge is not None:
+        cartridge.validate_for_engine(engine)
     prefix = cartridge.prefix_embd if cartridge is not None else None
 
     h, z0, pos = engine.forward_prefill(prompt_ids, prefix_embd=prefix)
