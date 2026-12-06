@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vllm-ggcart"
+version = "0.1.0"
+description = "Request-scoped capability cartridges around an untouched vLLM backbone"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = [
+  "numpy>=2.0",
+  "safetensors>=0.5",
+  "torch>=2.6",
+  "transformers>=4.48",
+  "vllm>=0.34,<0.35",
+]
+
+[project.scripts]
+vllm-ggcart = "vllm_ggcart.cli:main"
+
+[project.entry-points."vllm.general_plugins"]
+ggcart-qwen2-output = "vllm_ggcart.model_plugin:register"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
