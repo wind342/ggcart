@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +31,17 @@ def sha256(path: Path) -> str:
 
 
 def main() -> None:
+    release_hashes = {}
+    for line in (ROOT / "RELEASE_SHA256SUMS.txt").read_text(
+        encoding="ascii"
+    ).splitlines():
+        digest, rel = line.split(maxsplit=1)
+        release_hashes[rel] = digest
+    for rel, digest in release_hashes.items():
+        path = ROOT / rel
+        if not path.is_file() or sha256(path) != digest:
+            raise SystemExit(f"FAIL: release SHA-256 mismatch for {rel}")
+
     expected_hashes = {}
     for line in (ROOT / "CARTRIDGE_SHA256SUMS.txt").read_text(encoding="ascii").splitlines():
         digest, rel = line.split(maxsplit=1)
@@ -64,7 +76,17 @@ def main() -> None:
         if len(runtime[key]["decode_tok_per_sec_runs"]) != 9:
             raise SystemExit(f"FAIL: incomplete runtime ledger for {key}")
 
-    print("PASS: 3 checksummed cartridges, accuracy/invariance anchors, and matched runtime ledger verified")
+    print(
+        "PASS: llama.cpp cartridges, accuracy/invariance anchors, and matched runtime ledger verified",
+        flush=True,
+    )
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "integrations" / "vllm" / "scripts" / "verify_release.py"),
+        ],
+        check=True,
+    )
 
 
 if __name__ == "__main__":

@@ -47,6 +47,28 @@ The LoRA comparator is trained on a separately reloaded model instance after all
 
 ---
 
+## The Same Cartridge Files in vLLM
+
+The vLLM backend in [`integrations/vllm/`](integrations/vllm/) consumes the
+three published `.ggcart` files byte-for-byte. Their headers, tensor payloads,
+payload checksums, and complete-file SHA-256 values are unchanged; only the
+runtime backend differs. One vLLM 0.34.0 engine running the frozen
+`Qwen2.5-1.5B-Instruct` BF16 revision produced:
+
+| Cartridge | Correct | Total | Accuracy | `llama.cpp` Q4_K_M reference |
+|---|---:|---:|---:|---:|
+| T1 JSON IoT | 48 | 48 | **100.00%** | 100.00% |
+| T2 incident routing | 39 | 48 | **81.25%** | 70.83% |
+| T3 symbolic operations | 35 | 60 | **58.33%** | 55.00% |
+
+The unplugged native outputs matched exactly before and after all three
+cartridges ran. The archived vLLM ledger records the exact Hugging Face
+revision and SHA-256 of every model and tokenizer file. Its verifier regenerates
+the public fixtures and recomputes every decision directly from prediction and
+target rather than trusting stored Boolean results.
+
+---
+
 ## 30-Second Quickstart (Inference Requires Only `numpy`!)
 
 ```bash

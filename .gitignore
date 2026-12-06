@@ -6,4 +6,6 @@ include/
 results/*.gguf
 __pycache__/
 *.pyc
+.pytest_cache/
 .venv*/
+integrations/vllm/runtime_adapters/

@@ -1,0 +1,1031 @@
+{
+  "schema_version": "vllm-ggcart-benchmark-v2",
+  "provenance": {
+    "model": {
+      "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "files": [
+        {
+          "path": "config.json",
+          "bytes": 660,
+          "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670"
+        },
+        {
+          "path": "generation_config.json",
+          "bytes": 242,
+          "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6"
+        },
+        {
+          "path": "merges.txt",
+          "bytes": 1671839,
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+        },
+        {
+          "path": "model.safetensors",
+          "bytes": 3087467144,
+          "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 7305,
+          "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 7031645,
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        },
+        {
+          "path": "vocab.json",
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      ]
+    },
+    "runtime": {
+      "python": "3.12.3",
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0",
+      "transformers": "5.22.2",
+      "vllm": "0.34.0"
+    },
+    "engine": {
+      "max_model_len": 2048,
+      "max_num_seqs": 4,
+      "gpu_memory_utilization": 0.75,
+      "enforce_eager": true
+    }
+  },
+  "T1_json_iot": {
+    "correct": 48,
+    "total": 48,
+    "accuracy": 1.0,
+    "examples": [
+      {
+        "prompt": "IoT>> Please switch D4 air fan to level 20 [immediately]\nJSON>>",
+        "target": "{\"z\":\"D4\",\"d\":\"fan\",\"v\":20,\"u\":1}",
+        "prediction": "{\"z\":\"D4\",\"d\":\"fan\",\"v\":20,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Please switch C3 chiller to level 30 [routine]\nJSON>>",
+        "target": "{\"z\":\"C3\",\"d\":\"chiller\",\"v\":30,\"u\":0}",
+        "prediction": "{\"z\":\"C3\",\"d\":\"chiller\",\"v\":30,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set cooling unit in zone A1 to 24 (critical priority)\nJSON>>",
+        "target": "{\"z\":\"A1\",\"d\":\"chiller\",\"v\":24,\"u\":1}",
+        "prediction": "{\"z\":\"A1\",\"d\":\"chiller\",\"v\":24,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set intake valve in zone C3 to 10 (when ready)\nJSON>>",
+        "target": "{\"z\":\"C3\",\"d\":\"valve\",\"v\":10,\"u\":0}",
+        "prediction": "{\"z\":\"C3\",\"d\":\"valve\",\"v\":10,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone A1: adjust main valve target=12, mode=immediately\nJSON>>",
+        "target": "{\"z\":\"A1\",\"d\":\"valve\",\"v\":12,\"u\":1}",
+        "prediction": "{\"z\":\"A1\",\"d\":\"valve\",\"v\":12,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set cooling unit in zone B2 to 12 (routine)\nJSON>>",
+        "target": "{\"z\":\"B2\",\"d\":\"chiller\",\"v\":12,\"u\":0}",
+        "prediction": "{\"z\":\"B2\",\"d\":\"chiller\",\"v\":12,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set air fan in zone A1 to 20 (right now)\nJSON>>",
+        "target": "{\"z\":\"A1\",\"d\":\"fan\",\"v\":20,\"u\":1}",
+        "prediction": "{\"z\":\"A1\",\"d\":\"fan\",\"v\":20,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Please switch D4 cold loop to level 10 [standard schedule]\nJSON>>",
+        "target": "{\"z\":\"D4\",\"d\":\"chiller\",\"v\":10,\"u\":0}",
+        "prediction": "{\"z\":\"D4\",\"d\":\"chiller\",\"v\":10,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Please switch B2 main valve to level 12 [immediately]\nJSON>>",
+        "target": "{\"z\":\"B2\",\"d\":\"valve\",\"v\":12,\"u\":1}",
+        "prediction": "{\"z\":\"B2\",\"d\":\"valve\",\"v\":12,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone D4: adjust air fan target=12, mode=critical priority\nJSON>>",
+        "target": "{\"z\":\"D4\",\"d\":\"fan\",\"v\":12,\"u\":1}",
+        "prediction": "{\"z\":\"D4\",\"d\":\"fan\",\"v\":12,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set cooling unit in zone A1 to 22 (critical priority)\nJSON>>",
+        "target": "{\"z\":\"A1\",\"d\":\"chiller\",\"v\":22,\"u\":1}",
+        "prediction": "{\"z\":\"A1\",\"d\":\"chiller\",\"v\":22,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Please switch D4 intake valve to level 12 [right now]\nJSON>>",
+        "target": "{\"z\":\"D4\",\"d\":\"valve\",\"v\":12,\"u\":1}",
+        "prediction": "{\"z\":\"D4\",\"d\":\"valve\",\"v\":12,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Please switch C3 boiler to level 26 [right now]\nJSON>>",
+        "target": "{\"z\":\"C3\",\"d\":\"boiler\",\"v\":26,\"u\":1}",
+        "prediction": "{\"z\":\"C3\",\"d\":\"boiler\",\"v\":26,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Please switch D4 boiler to level 30 [when ready]\nJSON>>",
+        "target": "{\"z\":\"D4\",\"d\":\"boiler\",\"v\":30,\"u\":0}",
+        "prediction": "{\"z\":\"D4\",\"d\":\"boiler\",\"v\":30,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Please switch B2 boiler to level 24 [urgent]\nJSON>>",
+        "target": "{\"z\":\"B2\",\"d\":\"boiler\",\"v\":24,\"u\":1}",
+        "prediction": "{\"z\":\"B2\",\"d\":\"boiler\",\"v\":24,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone A1: adjust intake valve target=10, mode=standard schedule\nJSON>>",
+        "target": "{\"z\":\"A1\",\"d\":\"valve\",\"v\":10,\"u\":0}",
+        "prediction": "{\"z\":\"A1\",\"d\":\"valve\",\"v\":10,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set cold loop in zone C3 to 20 (immediately)\nJSON>>",
+        "target": "{\"z\":\"C3\",\"d\":\"chiller\",\"v\":20,\"u\":1}",
+        "prediction": "{\"z\":\"C3\",\"d\":\"chiller\",\"v\":20,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set cold loop in zone D4 to 30 (right now)\nJSON>>",
+        "target": "{\"z\":\"D4\",\"d\":\"chiller\",\"v\":30,\"u\":1}",
+        "prediction": "{\"z\":\"D4\",\"d\":\"chiller\",\"v\":30,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set flow valve in zone B2 to 18 (routine)\nJSON>>",
+        "target": "{\"z\":\"B2\",\"d\":\"valve\",\"v\":18,\"u\":0}",
+        "prediction": "{\"z\":\"B2\",\"d\":\"valve\",\"v\":18,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone B2: adjust heater target=20, mode=routine\nJSON>>",
+        "target": "{\"z\":\"B2\",\"d\":\"boiler\",\"v\":20,\"u\":0}",
+        "prediction": "{\"z\":\"B2\",\"d\":\"boiler\",\"v\":20,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone D4: adjust exhaust fan target=24, mode=right now\nJSON>>",
+        "target": "{\"z\":\"D4\",\"d\":\"fan\",\"v\":24,\"u\":1}",
+        "prediction": "{\"z\":\"D4\",\"d\":\"fan\",\"v\":24,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set flow valve in zone C3 to 10 (urgent)\nJSON>>",
+        "target": "{\"z\":\"C3\",\"d\":\"valve\",\"v\":10,\"u\":1}",
+        "prediction": "{\"z\":\"C3\",\"d\":\"valve\",\"v\":10,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone B2: adjust cooling unit target=20, mode=immediately\nJSON>>",
+        "target": "{\"z\":\"B2\",\"d\":\"chiller\",\"v\":20,\"u\":1}",
+        "prediction": "{\"z\":\"B2\",\"d\":\"chiller\",\"v\":20,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone D4: adjust exhaust fan target=10, mode=standard schedule\nJSON>>",
+        "target": "{\"z\":\"D4\",\"d\":\"fan\",\"v\":10,\"u\":0}",
+        "prediction": "{\"z\":\"D4\",\"d\":\"fan\",\"v\":10,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone A1: adjust chiller target=28, mode=urgent\nJSON>>",
+        "target": "{\"z\":\"A1\",\"d\":\"chiller\",\"v\":28,\"u\":1}",
+        "prediction": "{\"z\":\"A1\",\"d\":\"chiller\",\"v\":28,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Please switch C3 vent fan to level 24 [standard schedule]\nJSON>>",
+        "target": "{\"z\":\"C3\",\"d\":\"fan\",\"v\":24,\"u\":0}",
+        "prediction": "{\"z\":\"C3\",\"d\":\"fan\",\"v\":24,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set cooling unit in zone A1 to 24 (routine)\nJSON>>",
+        "target": "{\"z\":\"A1\",\"d\":\"chiller\",\"v\":24,\"u\":0}",
+        "prediction": "{\"z\":\"A1\",\"d\":\"chiller\",\"v\":24,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone B2: adjust boiler target=14, mode=when ready\nJSON>>",
+        "target": "{\"z\":\"B2\",\"d\":\"boiler\",\"v\":14,\"u\":0}",
+        "prediction": "{\"z\":\"B2\",\"d\":\"boiler\",\"v\":14,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone D4: adjust boiler target=30, mode=right now\nJSON>>",
+        "target": "{\"z\":\"D4\",\"d\":\"boiler\",\"v\":30,\"u\":1}",
+        "prediction": "{\"z\":\"D4\",\"d\":\"boiler\",\"v\":30,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Please switch B2 chiller to level 18 [immediately]\nJSON>>",
+        "target": "{\"z\":\"B2\",\"d\":\"chiller\",\"v\":18,\"u\":1}",
+        "prediction": "{\"z\":\"B2\",\"d\":\"chiller\",\"v\":18,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone D4: adjust flow valve target=30, mode=critical priority\nJSON>>",
+        "target": "{\"z\":\"D4\",\"d\":\"valve\",\"v\":30,\"u\":1}",
+        "prediction": "{\"z\":\"D4\",\"d\":\"valve\",\"v\":30,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Please switch B2 vent fan to level 30 [standard schedule]\nJSON>>",
+        "target": "{\"z\":\"B2\",\"d\":\"fan\",\"v\":30,\"u\":0}",
+        "prediction": "{\"z\":\"B2\",\"d\":\"fan\",\"v\":30,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone D4: adjust cooling unit target=22, mode=when ready\nJSON>>",
+        "target": "{\"z\":\"D4\",\"d\":\"chiller\",\"v\":22,\"u\":0}",
+        "prediction": "{\"z\":\"D4\",\"d\":\"chiller\",\"v\":22,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone B2: adjust air fan target=22, mode=routine\nJSON>>",
+        "target": "{\"z\":\"B2\",\"d\":\"fan\",\"v\":22,\"u\":0}",
+        "prediction": "{\"z\":\"B2\",\"d\":\"fan\",\"v\":22,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set flow valve in zone A1 to 30 (critical priority)\nJSON>>",
+        "target": "{\"z\":\"A1\",\"d\":\"valve\",\"v\":30,\"u\":1}",
+        "prediction": "{\"z\":\"A1\",\"d\":\"valve\",\"v\":30,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set main valve in zone D4 to 12 (normal)\nJSON>>",
+        "target": "{\"z\":\"D4\",\"d\":\"valve\",\"v\":12,\"u\":0}",
+        "prediction": "{\"z\":\"D4\",\"d\":\"valve\",\"v\":12,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone C3: adjust boiler target=16, mode=routine\nJSON>>",
+        "target": "{\"z\":\"C3\",\"d\":\"boiler\",\"v\":16,\"u\":0}",
+        "prediction": "{\"z\":\"C3\",\"d\":\"boiler\",\"v\":16,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Please switch B2 heater to level 18 [standard schedule]\nJSON>>",
+        "target": "{\"z\":\"B2\",\"d\":\"boiler\",\"v\":18,\"u\":0}",
+        "prediction": "{\"z\":\"B2\",\"d\":\"boiler\",\"v\":18,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set chiller in zone C3 to 14 (urgent)\nJSON>>",
+        "target": "{\"z\":\"C3\",\"d\":\"chiller\",\"v\":14,\"u\":1}",
+        "prediction": "{\"z\":\"C3\",\"d\":\"chiller\",\"v\":14,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Please switch A1 flow valve to level 20 [when ready]\nJSON>>",
+        "target": "{\"z\":\"A1\",\"d\":\"valve\",\"v\":20,\"u\":0}",
+        "prediction": "{\"z\":\"A1\",\"d\":\"valve\",\"v\":20,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set thermal unit in zone A1 to 24 (when ready)\nJSON>>",
+        "target": "{\"z\":\"A1\",\"d\":\"boiler\",\"v\":24,\"u\":0}",
+        "prediction": "{\"z\":\"A1\",\"d\":\"boiler\",\"v\":24,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Please switch B2 boiler to level 22 [urgent]\nJSON>>",
+        "target": "{\"z\":\"B2\",\"d\":\"boiler\",\"v\":22,\"u\":1}",
+        "prediction": "{\"z\":\"B2\",\"d\":\"boiler\",\"v\":22,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone A1: adjust boiler target=10, mode=routine\nJSON>>",
+        "target": "{\"z\":\"A1\",\"d\":\"boiler\",\"v\":10,\"u\":0}",
+        "prediction": "{\"z\":\"A1\",\"d\":\"boiler\",\"v\":10,\"u\":0}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone C3: adjust thermal unit target=18, mode=critical priority\nJSON>>",
+        "target": "{\"z\":\"C3\",\"d\":\"boiler\",\"v\":18,\"u\":1}",
+        "prediction": "{\"z\":\"C3\",\"d\":\"boiler\",\"v\":18,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set heater in zone C3 to 30 (immediately)\nJSON>>",
+        "target": "{\"z\":\"C3\",\"d\":\"boiler\",\"v\":30,\"u\":1}",
+        "prediction": "{\"z\":\"C3\",\"d\":\"boiler\",\"v\":30,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Please switch A1 exhaust fan to level 16 [right now]\nJSON>>",
+        "target": "{\"z\":\"A1\",\"d\":\"fan\",\"v\":16,\"u\":1}",
+        "prediction": "{\"z\":\"A1\",\"d\":\"fan\",\"v\":16,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Zone A1: adjust flow valve target=16, mode=urgent\nJSON>>",
+        "target": "{\"z\":\"A1\",\"d\":\"valve\",\"v\":16,\"u\":1}",
+        "prediction": "{\"z\":\"A1\",\"d\":\"valve\",\"v\":16,\"u\":1}",
+        "correct": true
+      },
+      {
+        "prompt": "IoT>> Set cooling unit in zone A1 to 18 (routine)\nJSON>>",
+        "target": "{\"z\":\"A1\",\"d\":\"chiller\",\"v\":18,\"u\":0}",
+        "prediction": "{\"z\":\"A1\",\"d\":\"chiller\",\"v\":18,\"u\":0}",
+        "correct": true
+      }
+    ]
+  },
+  "T2_incident_route": {
+    "correct": 39,
+    "total": 48,
+    "accuracy": 0.8125,
+    "examples": [
+      {
+        "prompt": "ALERT>> Dark-mode CSS button misalignment on vault-svc settings modal (build 956)\nROUTE>>",
+        "target": "<<SEV3|UI>>",
+        "prediction": "<<SEV1|AUTH>>",
+        "correct": false
+      },
+      {
+        "prompt": "ALERT>> Unauthorized admin session token rejected by cloud-ui RBAC guard (900)\nROUTE>>",
+        "target": "<<SEV1|AUTH>>",
+        "prediction": "<<SEV1|AUTH>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> gRPC keepalive reset storm on ap-south upstream proxy port 971\nROUTE>>",
+        "target": "<<SEV2|NET>>",
+        "prediction": "<<SEV2|NET>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> MFA challenge timeout spike across cloud-ui identity cluster #959\nROUTE>>",
+        "target": "<<SEV1|AUTH>>",
+        "prediction": "<<SEV1|AUTH>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Outdated curl flag example in ap-south REST API reference page #925\nROUTE>>",
+        "target": "<<SEV3|DOCS>>",
+        "prediction": "<<SEV3|DOCS>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Corrupted B-tree index page detected in mesh-gw storage volume 994\nROUTE>>",
+        "target": "<<SEV1|DB>>",
+        "prediction": "<<SEV1|NET>>",
+        "correct": false
+      },
+      {
+        "prompt": "ALERT>> Corrupted B-tree index page detected in mesh-gw storage volume 979\nROUTE>>",
+        "target": "<<SEV1|DB>>",
+        "prediction": "<<SEV1|NET>>",
+        "correct": false
+      },
+      {
+        "prompt": "ALERT>> Avatar thumbnail border radius clipped on ap-south profile card 945\nROUTE>>",
+        "target": "<<SEV3|UI>>",
+        "prediction": "<<SEV3|UI>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Invoice PDF payout reconciliation delayed 991m in cloud-ui billing worker\nROUTE>>",
+        "target": "<<SEV2|BILL>>",
+        "prediction": "<<SEV2|BILL>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Dark-mode CSS button misalignment on ap-south settings modal (build 925)\nROUTE>>",
+        "target": "<<SEV3|UI>>",
+        "prediction": "<<SEV3|UI>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Connection pool exhausted (max=944) on ap-south database cluster\nROUTE>>",
+        "target": "<<SEV1|DB>>",
+        "prediction": "<<SEV1|DB>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> BGP route flap dropping 12% packets between cloud-ui and region-930\nROUTE>>",
+        "target": "<<SEV2|NET>>",
+        "prediction": "<<SEV2|NET>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Mobile drawer scroll bounce glitch reported on cloud-ui page v923\nROUTE>>",
+        "target": "<<SEV3|UI>>",
+        "prediction": "<<SEV3|UI>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> VAT tax calculation rounding mismatch on cloud-ui checkout node 977\nROUTE>>",
+        "target": "<<SEV2|BILL>>",
+        "prediction": "<<SEV2|BILL>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Deadlock storm on vault-svc orders table causing transaction rollback #926\nROUTE>>",
+        "target": "<<SEV1|DB>>",
+        "prediction": "<<SEV1|DB>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Mobile drawer scroll bounce glitch reported on vault-svc page v929\nROUTE>>",
+        "target": "<<SEV3|UI>>",
+        "prediction": "<<SEV1|UI>>",
+        "correct": false
+      },
+      {
+        "prompt": "ALERT>> Typo in changelog release notes for mesh-gw minor patch 936\nROUTE>>",
+        "target": "<<SEV3|DOCS>>",
+        "prediction": "<<SEV3|DOCS>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Connection pool exhausted (max=925) on mesh-gw database cluster\nROUTE>>",
+        "target": "<<SEV1|DB>>",
+        "prediction": "<<SEV1|DB>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> JWT signature verification failed on mesh-gw login gateway (err 924)\nROUTE>>",
+        "target": "<<SEV1|AUTH>>",
+        "prediction": "<<SEV1|AUTH>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Stripe webhook signature retry queue hit 985 pending invoices on ap-south\nROUTE>>",
+        "target": "<<SEV2|BILL>>",
+        "prediction": "<<SEV2|BILL>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Stripe webhook signature retry queue hit 902 pending invoices on cloud-ui\nROUTE>>",
+        "target": "<<SEV2|BILL>>",
+        "prediction": "<<SEV2|DB>>",
+        "correct": false
+      },
+      {
+        "prompt": "ALERT>> Outdated curl flag example in vault-svc REST API reference page #951\nROUTE>>",
+        "target": "<<SEV3|DOCS>>",
+        "prediction": "<<SEV3|UI>>",
+        "correct": false
+      },
+      {
+        "prompt": "ALERT>> BGP route flap dropping 12% packets between ap-south and region-953\nROUTE>>",
+        "target": "<<SEV2|NET>>",
+        "prediction": "<<SEV2|NET>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Invoice PDF payout reconciliation delayed 902m in vault-svc billing worker\nROUTE>>",
+        "target": "<<SEV2|BILL>>",
+        "prediction": "<<SEV2|BILL>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Chart tooltip flickers on Safari resize in vault-svc dashboard #970\nROUTE>>",
+        "target": "<<SEV3|UI>>",
+        "prediction": "<<SEV1|AUTH>>",
+        "correct": false
+      },
+      {
+        "prompt": "ALERT>> Primary Postgres replica WAL lag exceeded 908s on vault-svc shard\nROUTE>>",
+        "target": "<<SEV1|DB>>",
+        "prediction": "<<SEV1|DB>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> DNS resolver NXDOMAIN burst on internal ap-south mesh (998/min)\nROUTE>>",
+        "target": "<<SEV2|NET>>",
+        "prediction": "<<SEV2|NET>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Primary Postgres replica WAL lag exceeded 990s on cloud-ui shard\nROUTE>>",
+        "target": "<<SEV1|DB>>",
+        "prediction": "<<SEV1|DB>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Chart tooltip flickers on Safari resize in vault-svc dashboard #948\nROUTE>>",
+        "target": "<<SEV3|UI>>",
+        "prediction": "<<SEV1|AUTH>>",
+        "correct": false
+      },
+      {
+        "prompt": "ALERT>> Deadlock storm on vault-svc orders table causing transaction rollback #942\nROUTE>>",
+        "target": "<<SEV1|DB>>",
+        "prediction": "<<SEV1|DB>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Missing Python type hint snippet in mesh-gw tutorial chapter 972\nROUTE>>",
+        "target": "<<SEV3|DOCS>>",
+        "prediction": "<<SEV3|DOCS>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Duplicate ledger charge flag triggered for cloud-ui subscription batch #949\nROUTE>>",
+        "target": "<<SEV2|BILL>>",
+        "prediction": "<<SEV2|BILL>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> TLS handshake latency jumped to 930ms at cloud-ui edge ingress\nROUTE>>",
+        "target": "<<SEV2|NET>>",
+        "prediction": "<<SEV2|NET>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> JWT signature verification failed on vault-svc login gateway (err 981)\nROUTE>>",
+        "target": "<<SEV1|AUTH>>",
+        "prediction": "<<SEV1|AUTH>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Unauthorized admin session token rejected by ap-south RBAC guard (969)\nROUTE>>",
+        "target": "<<SEV1|AUTH>>",
+        "prediction": "<<SEV1|AUTH>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Typo in changelog release notes for ap-south minor patch 978\nROUTE>>",
+        "target": "<<SEV3|DOCS>>",
+        "prediction": "<<SEV3|DOCS>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> VAT tax calculation rounding mismatch on mesh-gw checkout node 911\nROUTE>>",
+        "target": "<<SEV2|BILL>>",
+        "prediction": "<<SEV2|BILL>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> OAuth2 refresh token loop blocking ap-south SSO users [926]\nROUTE>>",
+        "target": "<<SEV1|AUTH>>",
+        "prediction": "<<SEV1|AUTH>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> gRPC keepalive reset storm on vault-svc upstream proxy port 900\nROUTE>>",
+        "target": "<<SEV2|NET>>",
+        "prediction": "<<SEV2|NET>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Broken markdown anchor link in cloud-ui SDK quickstart section 955\nROUTE>>",
+        "target": "<<SEV3|DOCS>>",
+        "prediction": "<<SEV3|DOCS>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Duplicate ledger charge flag triggered for ap-south subscription batch #976\nROUTE>>",
+        "target": "<<SEV2|BILL>>",
+        "prediction": "<<SEV2|BILL>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> MFA challenge timeout spike across ap-south identity cluster #963\nROUTE>>",
+        "target": "<<SEV1|AUTH>>",
+        "prediction": "<<SEV1|AUTH>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Avatar thumbnail border radius clipped on mesh-gw profile card 915\nROUTE>>",
+        "target": "<<SEV3|UI>>",
+        "prediction": "<<SEV3|UI>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> TLS handshake latency jumped to 975ms at vault-svc edge ingress\nROUTE>>",
+        "target": "<<SEV2|NET>>",
+        "prediction": "<<SEV2|NET>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Missing Python type hint snippet in mesh-gw tutorial chapter 946\nROUTE>>",
+        "target": "<<SEV3|DOCS>>",
+        "prediction": "<<SEV2|DOCS>>",
+        "correct": false
+      },
+      {
+        "prompt": "ALERT>> DNS resolver NXDOMAIN burst on internal mesh-gw mesh (900/min)\nROUTE>>",
+        "target": "<<SEV2|NET>>",
+        "prediction": "<<SEV2|NET>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> OAuth2 refresh token loop blocking ap-south SSO users [907]\nROUTE>>",
+        "target": "<<SEV1|AUTH>>",
+        "prediction": "<<SEV1|AUTH>>",
+        "correct": true
+      },
+      {
+        "prompt": "ALERT>> Broken markdown anchor link in mesh-gw SDK quickstart section 982\nROUTE>>",
+        "target": "<<SEV3|DOCS>>",
+        "prediction": "<<SEV3|DOCS>>",
+        "correct": true
+      }
+    ]
+  },
+  "T3_symbolic_ops": {
+    "correct": 35,
+    "total": 60,
+    "accuracy": 0.5833333333333334,
+    "examples": [
+      {
+        "prompt": "CALC>> 3 $ 6 =",
+        "target": " 16",
+        "prediction": " 12",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 16 # 13 =",
+        "target": " 42",
+        "prediction": " 42",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 13 $ 13 =",
+        "target": " 33",
+        "prediction": " 33",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 2 @ 7 =",
+        "target": " 11",
+        "prediction": " 14",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 10 @ 3 =",
+        "target": " 23",
+        "prediction": " 22",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 4 # 14 =",
+        "target": " 32",
+        "prediction": " 32",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 13 # 15 =",
+        "target": " 43",
+        "prediction": " 43",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 3 $ 10 =",
+        "target": " 20",
+        "prediction": " 20",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 10 # 9 =",
+        "target": " 28",
+        "prediction": " 29",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 13 $ 12 =",
+        "target": " 32",
+        "prediction": " 32",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 9 # 11 =",
+        "target": " 31",
+        "prediction": " 31",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 16 # 12 =",
+        "target": " 40",
+        "prediction": " 40",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 10 $ 7 =",
+        "target": " 24",
+        "prediction": " 24",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 3 $ 8 =",
+        "target": " 18",
+        "prediction": " 18",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 2 $ 4 =",
+        "target": " 13",
+        "prediction": " 13",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 11 $ 9 =",
+        "target": " 27",
+        "prediction": " 27",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 2 # 9 =",
+        "target": " 20",
+        "prediction": " 13",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 2 # 15 =",
+        "target": " 32",
+        "prediction": " 32",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 12 # 15 =",
+        "target": " 42",
+        "prediction": " 42",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 12 # 10 =",
+        "target": " 32",
+        "prediction": " 34",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 15 @ 10 =",
+        "target": " 40",
+        "prediction": " 32",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 6 @ 11 =",
+        "target": " 23",
+        "prediction": " 27",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 12 @ 7 =",
+        "target": " 31",
+        "prediction": " 31",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 13 # 3 =",
+        "target": " 19",
+        "prediction": " 17",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 7 $ 7 =",
+        "target": " 21",
+        "prediction": " 21",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 2 # 14 =",
+        "target": " 30",
+        "prediction": " 36",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 4 @ 10 =",
+        "target": " 18",
+        "prediction": " 18",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 16 $ 5 =",
+        "target": " 28",
+        "prediction": " 28",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 13 # 7 =",
+        "target": " 27",
+        "prediction": " 28",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 2 # 7 =",
+        "target": " 16",
+        "prediction": " 16",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 9 @ 9 =",
+        "target": " 27",
+        "prediction": " 27",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 5 # 12 =",
+        "target": " 29",
+        "prediction": " 22",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 11 # 16 =",
+        "target": " 43",
+        "prediction": " 42",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 5 # 16 =",
+        "target": " 37",
+        "prediction": " 38",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 12 # 16 =",
+        "target": " 44",
+        "prediction": " 42",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 14 @ 15 =",
+        "target": " 43",
+        "prediction": " 43",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 11 # 3 =",
+        "target": " 17",
+        "prediction": " 17",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 13 @ 5 =",
+        "target": " 31",
+        "prediction": " 33",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 13 # 13 =",
+        "target": " 39",
+        "prediction": " 39",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 3 $ 9 =",
+        "target": " 19",
+        "prediction": " 11",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 3 # 10 =",
+        "target": " 23",
+        "prediction": " 16",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 10 @ 2 =",
+        "target": " 22",
+        "prediction": " 22",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 3 @ 11 =",
+        "target": " 17",
+        "prediction": " 17",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 2 @ 12 =",
+        "target": " 16",
+        "prediction": " 16",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 4 @ 8 =",
+        "target": " 16",
+        "prediction": " 16",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 16 @ 9 =",
+        "target": " 41",
+        "prediction": " 38",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 9 $ 6 =",
+        "target": " 22",
+        "prediction": " 22",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 6 # 9 =",
+        "target": " 24",
+        "prediction": " 21",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 13 # 10 =",
+        "target": " 33",
+        "prediction": " 33",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 16 $ 13 =",
+        "target": " 36",
+        "prediction": " 36",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 13 $ 15 =",
+        "target": " 35",
+        "prediction": " 35",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 13 @ 11 =",
+        "target": " 37",
+        "prediction": " 37",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 16 # 5 =",
+        "target": " 26",
+        "prediction": " 22",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 15 # 9 =",
+        "target": " 33",
+        "prediction": " 34",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 10 $ 9 =",
+        "target": " 26",
+        "prediction": " 26",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 11 # 7 =",
+        "target": " 25",
+        "prediction": " 29",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 7 @ 16 =",
+        "target": " 30",
+        "prediction": " 28",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 11 # 14 =",
+        "target": " 39",
+        "prediction": " 39",
+        "correct": true
+      },
+      {
+        "prompt": "CALC>> 14 @ 7 =",
+        "target": " 35",
+        "prediction": " 37",
+        "correct": false
+      },
+      {
+        "prompt": "CALC>> 9 $ 16 =",
+        "target": " 32",
+        "prediction": " 32",
+        "correct": true
+      }
+    ]
+  },
+  "native_retention": {
+    "exact_match": true,
+    "before": [
+      " 43\n\nWhat is 15 + 2",
+      " Paris. Paris is the capital of France. It is also",
+      " A. Au B. Ag C. Cu D. Z",
+      " To convert the binary number 1010 to decimal"
+    ],
+    "after": [
+      " 43\n\nWhat is 15 + 2",
+      " Paris. Paris is the capital of France. It is also",
+      " A. Au B. Ag C. Cu D. Z",
+      " To convert the binary number 1010 to decimal"
+    ]
+  }
+}
